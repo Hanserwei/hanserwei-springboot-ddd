@@ -1,6 +1,6 @@
 # Spring Boot 4 DDD 脚手架
 
-基于 Spring Boot 4.1、JDK 25 和 MyBatis-Plus 的 Java 脚手架，采用接口、应用、领域、基础设施四层结构。user、order 是可替换的业务示例，用于展示聚合行为、数据库访问、事务、分页、缓存和领域事件。
+基于 Spring Boot 4.2、JDK 25 和 MyBatis-Plus 的 Java 脚手架，采用接口、应用、领域、基础设施四层结构。user、order 是可替换的业务示例，用于展示聚合行为、数据库访问、事务、分页、缓存和领域事件。
 
 开展自己的项目，请阅读[新项目起步指南](docs/START_NEW_PROJECT.md)：设置工程标识、选择数据库数量、实现业务用例，再裁剪不需要的示例和外围能力。
 
@@ -8,10 +8,10 @@
 
 | 内容 | 技术 |
 |---|---|
-| 运行与构建 | JDK 25、Maven Wrapper |
-| 应用框架 | Spring Boot 4.1.1、Spring MVC、Jakarta Validation |
-| 持久化 | MyBatis-Plus 3.5.17 Boot 4 starter、HikariCP |
-| 数据库示例 | MySQL 8.0.16+、PostgreSQL 14+ |
+| 运行与构建 | JDK 25 LTS、Maven 3.10.2（Wrapper 3.3.4） |
+| 应用框架 | Spring Boot 4.2.0、Spring MVC、Jakarta Validation |
+| 持久化 | MyBatis-Plus 3.5.18.1 Boot 4 starter、HikariCP |
+| Compose 镜像 | MySQL 26.10.0.1、PostgreSQL 19.0、Redis 8.12.0、Elasticsearch 9.5.7 |
 | 缓存 | Spring Data Redis |
 | 领域事件传输 | RocketMQ starter 2.3.6 |
 | 通知 | Spring Mail、Spring Scheduling |
@@ -56,7 +56,7 @@ src/test/             # Controller、缓存和持久化的精简示例
 
 ### 1. 准备环境
 
-使用 JDK 25。测试只需要 JDK，Maven Wrapper 会处理构建依赖。
+使用 JDK 25 LTS，推荐 Temurin 25.0.5.1+2。测试只需要 JDK，Maven Wrapper 会处理构建依赖。
 
 运行完整示例时，准备 MySQL、PostgreSQL、Redis 和 RocketMQ；根据实际地址调整配置。数据源与 MQ 提供启动降级开关，Redis 查询失败会回退到数据源。验证完整读写和消息链路时需要相应服务可用。
 

@@ -62,15 +62,15 @@ HTTP 排序属性通过 `SORTABLE_COLUMNS` 白名单映射为真实列名。`Rep
 <dependency>
     <groupId>com.baomidou</groupId>
     <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
-    <version>3.5.17</version>
+    <version>${mybatis-plus.version}</version>
 </dependency>
 <dependency>
     <groupId>com.baomidou</groupId>
     <artifactId>mybatis-plus-jsqlparser</artifactId>
-    <version>3.5.17</version>
+    <version>${mybatis-plus.version}</version>
 </dependency>
 ```
 
-starter 与 SQL 解析支持使用相同版本。双工厂由配置类装配，插件与 MyBatis 属性也在配置类中维护。
+starter 与 SQL 解析支持共用 `pom.xml` 中的 `mybatis-plus.version`（3.5.18.1）。双工厂由配置类装配，插件与 MyBatis 属性也在配置类中维护。
 
 添加自己的聚合和数据库映射时，可复用一份精简的 `RepositoryIntegrationTest` 验证绑定与关键读写行为。完整开发顺序见[新项目起步指南](START_NEW_PROJECT.md)。

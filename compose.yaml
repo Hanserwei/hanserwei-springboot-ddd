@@ -1,6 +1,6 @@
 services:
   elasticsearch:
-    image: 'docker.elastic.co/elasticsearch/elasticsearch:7.17.10'
+    image: 'docker.elastic.co/elasticsearch/elasticsearch:9.5.7'
     environment:
       - 'ELASTIC_PASSWORD=${ELASTIC_PASSWORD}'
       - 'discovery.type=single-node'
@@ -9,7 +9,7 @@ services:
       - '9200'
       - '9300'
   mysql:
-    image: 'mysql:latest'
+    image: 'mysql:26.10.0.1'
     environment:
       - 'MYSQL_DATABASE=mydatabase'
       - 'MYSQL_PASSWORD=${MYSQL_PASSWORD}'
@@ -18,7 +18,7 @@ services:
     ports:
       - '3306'
   postgres:
-    image: 'postgres:latest'
+    image: 'postgres:19.0'
     environment:
       - 'POSTGRES_DB=mydatabase'
       - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD}'
@@ -26,6 +26,6 @@ services:
     ports:
       - '5432'
   redis:
-    image: 'redis:latest'
+    image: 'redis:8.12.0'
     ports:
       - '6379'

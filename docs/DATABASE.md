@@ -13,13 +13,13 @@ user 和 order 是两个业务示例，分别演示 MySQL、PostgreSQL 持久化
 
 MyBatis-Plus [官方多数据源文档](https://baomidou.com/guides/dynamic-datasource/)介绍了开源组件 `dynamic-datasource` 和企业组件 `mybatis-mate`。多数据源路由由独立组件提供，核心 starter 的自动配置默认创建一套会话工厂。
 
-`dynamic-datasource` [官方仓库](https://github.com/baomidou/dynamic-datasource)支持 Spring Boot 4，专用依赖如下；4.5.0 已发布至 [Maven Central](https://repo.maven.apache.org/maven2/com/baomidou/dynamic-datasource-spring-boot4-starter/maven-metadata.xml)：
+`dynamic-datasource` 提供 Spring Boot 4 专用依赖。发布记录见 [4.6.0 发布说明](https://github.com/baomidou/dynamic-datasource/releases/tag/v4.6.0)。
 
 ```xml
 <dependency>
     <groupId>com.baomidou</groupId>
     <artifactId>dynamic-datasource-spring-boot4-starter</artifactId>
-    <version>4.5.0</version>
+    <version>4.6.0</version>
 </dependency>
 ```
 

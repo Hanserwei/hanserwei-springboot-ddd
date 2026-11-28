@@ -8,7 +8,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <!-- Spring Boot 4：框架和托管依赖的版本基准。 -->
-        <version>4.1.1</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -35,6 +35,13 @@
         <java.version>25</java.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
+        <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
+
+        <!-- 已核对的直接依赖版本，覆盖 Spring Boot BOM 中较早的版本。 -->
+        <postgresql.version>42.7.15</postgresql.version>
+        <commons-codec.version>1.23.0</commons-codec.version>
+        <commons-lang3.version>3.22.0</commons-lang3.version>
+        <mockito.version>5.25.0</mockito.version>
     </properties>
 
     <dependencies>
@@ -60,7 +67,7 @@
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
-            <version>3.5.17</version>
+            <version>${mybatis-plus.version}</version>
         </dependency>
 
         <!--
@@ -70,7 +77,7 @@
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-jsqlparser</artifactId>
-            <version>3.5.17</version>
+            <version>${mybatis-plus.version}</version>
         </dependency>
 
         <!-- Spring Boot JDBC Starter：连接池和 DataSourceTransactionManager -->
@@ -118,7 +125,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- RocketMQ Spring Boot Starter（2.3.6 为当前最新稳定版） -->
+        <!-- RocketMQ Spring Boot Starter -->
         <dependency>
             <groupId>org.apache.rocketmq</groupId>
             <artifactId>rocketmq-spring-boot-starter</artifactId>
@@ -216,8 +223,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <!-- 3.16.0 为当前最新稳定版（4.0.0-beta-* 尚未正式发布，勿用） -->
-                <version>3.16.0</version>
                 <configuration>
                     <annotationProcessorPaths>
                         <path>
