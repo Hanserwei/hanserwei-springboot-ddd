@@ -38,8 +38,9 @@ MyBatis-Plus [官方多数据源文档](https://baomidou.com/guides/dynamic-data
 
 - `DataSourceConfig`：Hikari 数据源和各库的事务管理器。
 - `MybatisPlusConfig`：每个库一套 `MybatisSqlSessionFactoryBean`、模板及插件。XML 分别放在 `mapper/user/**/*.xml`、`mapper/order/**/*.xml`。
-- `application.yaml`：公共连接池参数、降级开关，关闭默认 SQL 初始化，排除 `MybatisPlusAutoConfiguration`。
-- `application-dev.yaml` / `application-prod.yaml`：各环境的连接地址与账号。密码通过环境变量提供。
+- `application.yaml`：公共连接池参数，关闭默认 SQL 初始化，排除 `MybatisPlusAutoConfiguration`。
+- `application-dev.yaml`：本机连接地址和开发账号，允许启动降级。密码通过环境变量提供。
+- `application-prod.yaml`：连接地址、账号和密码通过环境变量提供。任一数据库初始化失败会阻止应用启动。
 
 Hikari 属性前缀为 `spring.user.datasource` 和 `spring.order.datasource`。连接验证失败时，配置类关闭已创建的连接池，再按降级开关返回不可用数据源；该方式允许应用启动，数据库恢复后需重启应用以建立真实数据源。
 

@@ -4,27 +4,17 @@
 
 ## 配置
 
-```yaml
-notification:
-  admin-email: admin@example.com
-  order-timeout-hours: 2
-  order-scan-cron: "0 0 * * * ?"
+订单超时提醒默认关闭。配置以下环境变量后，设置 `NOTIFICATION_ENABLED=true` 启用。
 
-spring:
-  mail:
-    host: smtp.qq.com
-    port: 587
-    username: your-email@qq.com
-    password: your-app-password
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
-```
+| 环境变量 | 用途 |
+|---|---|
+| `NOTIFICATION_ADMIN_EMAIL` | 接收提醒的邮箱 |
+| `SMTP_HOST` | 支持 STARTTLS 的 SMTP 服务器 |
+| `SMTP_USERNAME` | SMTP 账号，也是发件人地址 |
+| `SMTP_PASSWORD` | SMTP 服务要求的授权凭据 |
+| `SMTP_PORT` | SMTP 端口，默认 `587` |
 
-默认每小时整点运行，查找创建超过两小时、状态为 `PENDING` 的订单。SMTP password 使用邮件服务要求的授权凭据。
+启用后按 `notification.order-scan-cron` 执行，默认每小时整点扫描。任务查找创建时间超过 `notification.order-timeout-hours`（默认两小时）、状态为 `PENDING` 的订单。
 
 ## 文件入口
 

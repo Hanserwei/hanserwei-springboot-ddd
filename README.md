@@ -58,7 +58,7 @@ src/test/             # Controller、缓存和持久化的精简示例
 
 使用 JDK 25 LTS，推荐 Temurin 25.0.5.1+2。测试只需要 JDK，Maven Wrapper 会处理构建依赖。
 
-运行完整示例时，准备 MySQL、PostgreSQL、Redis 和 RocketMQ；根据实际地址调整配置。数据源与 MQ 提供启动降级开关，Redis 查询失败会回退到数据源。验证完整读写和消息链路时需要相应服务可用。
+运行完整示例时，准备 MySQL、PostgreSQL、Redis 和 RocketMQ。开发环境允许数据库启动降级和 MQ 发送失败，Redis 查询失败会回退到数据源。
 
 ### 2. 创建并初始化数据库
 
@@ -99,7 +99,7 @@ export API_AUTH_H5_SECRET='your-h5-secret'
 ./mvnw spring-boot:run
 ```
 
-应用默认监听 `8080`。邮件功能使用 `spring.mail.*` 配置，收件人和任务周期使用 `notification.*` 配置。
+应用默认监听 `8080`。开发日志写入 `logs/app.log`。订单超时提醒默认关闭，启用方法见[定时任务与邮件](docs/SCHEDULED_TASKS_AND_EMAIL.md)。
 
 ```bash
 curl http://localhost:8080/api/health/simple
@@ -107,12 +107,26 @@ curl http://localhost:8080/api/health
 curl http://localhost:8080/api/users
 ```
 
-打包及运行：
+生产部署需通过环境变量注入以下配置。
+
+| 用途 | 环境变量 |
+|---|---|
+| MySQL | `MYSQL_JDBC_URL`、`MYSQL_USERNAME`、`MYSQL_PASSWORD` |
+| PostgreSQL | `POSTGRES_JDBC_URL`、`POSTGRES_USERNAME`、`POSTGRES_PASSWORD` |
+| Redis | `REDIS_HOST`，可选 `REDIS_PORT`、`REDIS_PASSWORD` |
+| RocketMQ | `ROCKETMQ_NAME_SERVER`，可选 `ROCKETMQ_PRODUCER_GROUP` |
+| API 签名 | `API_AUTH_IOS_SECRET`、`API_AUTH_H5_SECRET` |
+
+JDBC URL 按实际部署填写，账号和密码单独注入。任一数据库初始化失败或签名密钥缺失都会阻止生产启动。RocketMQ 发送抛出异常时，当前订单事务回滚。生产日志默认输出到控制台，需要文件日志时可设置 `LOGGING_FILE_NAME`。
+
+打包后显式启用 `prod`。
 
 ```bash
 ./mvnw package
-java -jar target/springboot4ddd-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
+SPRING_PROFILES_ACTIVE=prod java -jar target/springboot4ddd-0.0.1-SNAPSHOT.jar
 ```
+
+通过 Maven 直接启动可使用 `./mvnw -Pprod spring-boot:run`。
 
 ## MyBatis-Plus 与多数据源
 

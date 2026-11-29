@@ -3,12 +3,13 @@ package com.hanserwei.springboot4ddd.infrastructure.notification;
 import com.hanserwei.springboot4ddd.application.port.EmailSender;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.springframework.util.Assert;
 
 /**
  * 邮件发送服务 —— {@link EmailSender} 的 JavaMailSender 实现
@@ -21,13 +22,22 @@ import org.springframework.stereotype.Service;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor
+@ConditionalOnProperty(name = "notification.enabled", havingValue = "true")
 public class EmailService implements EmailSender {
 
     private final JavaMailSender mailSender;
+    private final String fromEmail;
 
-    @Value("${spring.mail.username}")
-    private String fromEmail;
+    public EmailService(JavaMailSender mailSender,
+                        @Value("${spring.mail.host}") String host,
+                        @Value("${spring.mail.username}") String username,
+                        @Value("${spring.mail.password}") String password) {
+        Assert.hasText(host, "启用订单提醒时必须配置 spring.mail.host");
+        Assert.hasText(username, "启用订单提醒时必须配置 spring.mail.username");
+        Assert.hasText(password, "启用订单提醒时必须配置 spring.mail.password");
+        this.mailSender = mailSender;
+        this.fromEmail = username;
+    }
 
     @Override
     public void sendSimpleEmail(String to, String subject, String content) {

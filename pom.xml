@@ -256,16 +256,13 @@
         <profile>
             <id>dev</id>
             <properties>
-                <spring.profiles.active>dev</spring.profiles.active>
+                <spring-boot.run.profiles>dev</spring-boot.run.profiles>
             </properties>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
         </profile>
         <profile>
             <id>prod</id>
             <properties>
-                <spring.profiles.active>prod</spring.profiles.active>
+                <spring-boot.run.profiles>prod</spring-boot.run.profiles>
             </properties>
         </profile>
     </profiles>

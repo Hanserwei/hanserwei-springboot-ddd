@@ -97,11 +97,11 @@ public class SignatureInterceptor implements HandlerInterceptor {
             throw new IllegalArgumentException("未知的应用编码");
         }
 
-        String secretKey = appConfig.getSecretKey();
-        if (secretKey == null) {
+        if (!appConfig.hasUsableSecret()) {
             log.warn("签名验证失败：appCode={} 未配置密钥", appCode);
             throw new IllegalArgumentException("应用未配置密钥");
         }
+        String secretKey = appConfig.getSecretKey();
 
         // 获取请求路径
         String templatePath = (String) request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);

@@ -1,15 +1,19 @@
 package com.hanserwei.springboot4ddd.infrastructure.config;
 
 import lombok.Data;
+import org.springframework.beans.factory.InitializingBean;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * API认证配置类
- * 从 apiauth-config.yml 文件读取签名配置
+ * 从 apiauth-config.yaml 文件读取签名配置
  *
  * @author Hanserwei
  * @since 1.0.0
@@ -28,6 +32,21 @@ public class ApiAuthConfig {
      * 接口盐值配置列表
      */
     private List<InterfaceSalt> interfaceSalts = new ArrayList<>();
+
+    @Bean
+    @Profile("prod")
+    InitializingBean apiAuthSecretsValidator() {
+        return () -> {
+            if (apps.isEmpty()) {
+                throw new IllegalStateException("生产环境必须配置 apiauth.apps");
+            }
+            for (AppConfig app : apps) {
+                if (!app.hasUsableSecret()) {
+                    throw new IllegalStateException("生产环境必须配置调用方签名密钥，appCode=" + app.getAppCode());
+                }
+            }
+        };
+    }
 
     /**
      * 调用方配置
@@ -48,6 +67,10 @@ public class ApiAuthConfig {
          * 密钥
          */
         private String secretKey;
+
+        public boolean hasUsableSecret() {
+            return StringUtils.hasText(secretKey) && !secretKey.contains("${");
+        }
 
         /**
          * 描述信息

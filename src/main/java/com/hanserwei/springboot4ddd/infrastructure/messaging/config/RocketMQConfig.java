@@ -35,12 +35,6 @@ public class RocketMQConfig {
     private String producerGroup;
 
     /**
-     * 消费者组
-     */
-    @Value("${rocketmq.consumer.group:}")
-    private String consumerGroup;
-
-    /**
      * 订单事件主题
      */
     public static final String ORDER_EVENTS_TOPIC = "order-events";
@@ -74,7 +68,6 @@ public class RocketMQConfig {
         log.info("========== RocketMQ 配置信息 ==========");
         log.info("NameServer: {}", nameServer);
         log.info("Producer Group: {}", producerGroup);
-        log.info("Consumer Group: {}", consumerGroup);
         log.info("Order Events Topic: {}", ORDER_EVENTS_TOPIC);
         log.info("========================================");
 
@@ -108,10 +101,6 @@ public class RocketMQConfig {
 
     public String getProducerGroup() {
         return producerGroup;
-    }
-
-    public String getConsumerGroup() {
-        return consumerGroup;
     }
 
     /**

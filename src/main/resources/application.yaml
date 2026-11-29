@@ -5,7 +5,7 @@ spring:
     name: springboot4ddd
 
   profiles:
-    active: dev
+    default: dev
 
   autoconfigure:
     exclude:
@@ -16,24 +16,10 @@ spring:
     init:
       mode: never
 
-  # Spring MVC 配置
-  mvc:
-    throw-exception-if-no-handler-found: true
-
   # Web 资源配置
   web:
     resources:
       add-mappings: false
-
-  # Spring Boot level
-  logging:
-    level:
-      root: INFO
-      org.springframework: DEBUG
-
-    file:
-      name: logs/app.log
-      path: logs
 
   jackson:
     deserialization:
@@ -50,11 +36,7 @@ spring:
       max-lifetime: 1800000
       auto-commit: true
       transaction-isolation: TRANSACTION_READ_COMMITTED
-      connection-init-sql: SELECT 1
       pool-name: UserDB-Pool
-    # 优雅降级配置
-    fallback:
-      enabled: true  # 是否启用优雅降级（当MySQL不可用时，系统仍能启动）
 
   # PostgreSQL - order database (Third)
   order:
@@ -67,27 +49,20 @@ spring:
       max-lifetime: 1800000
       auto-commit: true
       transaction-isolation: TRANSACTION_READ_COMMITTED
-      connection-init-sql: SELECT 1
       pool-name: OrdersDB-Pool
-    # 优雅降级配置
-    fallback:
-      enabled: true  # 是否启用优雅降级（当PostgreSQL不可用时，系统仍能启动）
 
   # Redis配置
   data:
     redis:
-      host: localhost
-      port: 6379
       database: 0
-      timeout: 3000ms
+      timeout: 3s
 
   # 邮件配置
   mail:
-    host: smtp.qq.com
-    port: 587
-    username: your-email@qq.com  # 修改为实际的QQ邮箱
-    password: your-app-password  # 这里的密码是SMTP授权码，不是登录密码
-    default-encoding: UTF-8
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
     properties:
       mail:
         smtp:
@@ -101,16 +76,9 @@ spring:
 
 # RocketMQ配置
 rocketmq:
-  name-server: 127.0.0.1:9876
   producer:
-    group: test-producer
     send-message-timeout: 10000  # 发送消息超时时间（毫秒）
     compress-message-body-threshold: 4096  # 消息体压缩阈值（字节）
-  consumer:
-    group: test-consumer  # 默认消费者组
-  # 优雅降级配置
-  fallback:
-    enabled: true  # 是否启用优雅降级（当RocketMQ不可用时，系统仍能启动）
 
 # 签名配置
 sign:
@@ -131,12 +99,12 @@ server:
 
 # 通知 / 定时任务配置
 notification:
-  admin-email: admin@example.com           # 接收订单超时提醒的管理员邮箱（请按实际部署修改）
-  order-timeout-hours: 2                   # 订单创建后超过该小时数未支付即视为超时
-  order-scan-cron: "0 0 * * * ?"           # 订单扫描定时任务的 cron 表达式
+  enabled: false
+  admin-email: ${NOTIFICATION_ADMIN_EMAIL:}
+  order-timeout-hours: 2
+  order-scan-cron: "0 0 * * * ?"
 
 # 日志配置
 logging:
   level:
     root: INFO
-    com.hanserwei.springboot4ddd: DEBUG

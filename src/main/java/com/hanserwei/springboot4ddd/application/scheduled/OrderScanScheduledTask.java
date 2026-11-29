@@ -3,12 +3,15 @@ package com.hanserwei.springboot4ddd.application.scheduled;
 import com.hanserwei.springboot4ddd.application.port.EmailSender;
 import com.hanserwei.springboot4ddd.domain.model.order.Order;
 import com.hanserwei.springboot4ddd.domain.repository.order.OrderRepository;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.util.Assert;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -28,6 +31,7 @@ import java.util.List;
  */
 @Slf4j
 @Component
+@ConditionalOnProperty(name = "notification.enabled", havingValue = "true")
 @RequiredArgsConstructor
 public class OrderScanScheduledTask {
 
@@ -37,11 +41,17 @@ public class OrderScanScheduledTask {
     private final OrderRepository orderRepository;
     private final EmailSender emailSender;
 
-    @Value("${notification.admin-email:admin@example.com}")
+    @Value("${notification.admin-email}")
     private String adminEmail;
 
     @Value("${notification.order-timeout-hours:2}")
     private int timeoutHours;
+
+    @PostConstruct
+    void validateNotificationSettings() {
+        Assert.hasText(adminEmail, "启用订单提醒时必须配置 notification.admin-email");
+        Assert.isTrue(timeoutHours > 0, "notification.order-timeout-hours 必须大于 0");
+    }
 
     @Scheduled(cron = "${notification.order-scan-cron:0 0 * * * ?}")
     public void scanUnpaidOrders() {

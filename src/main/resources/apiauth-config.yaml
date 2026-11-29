@@ -7,7 +7,7 @@ apiauth:
   apps:
     - appCode: ios1
       appName: appUser1
-      secretKey: ${API_AUTH_IOS_SECRET}
+      secretKey: ${API_AUTH_IOS_SECRET:}
       description: "调用方1"
       permissions:
         - "/api/orders/{id}/cancel"
@@ -19,7 +19,7 @@ apiauth:
         - "/api/admin/admin-sign-submit"
     - appCode: h5
       appName: appUser2
-      secretKey: ${API_AUTH_H5_SECRET}
+      secretKey: ${API_AUTH_H5_SECRET:}
       description: "调用方2"
       permissions:
         - "/api/users"
